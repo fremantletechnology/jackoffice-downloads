@@ -53,13 +53,13 @@
   </div>
 
   <div class="fan" role="group" aria-label="Screenshots of JackOffice">
-    <figure tabindex="0" style="--a:-24deg; z-index:0"><img src="images/sheet.png" alt="Spreadsheets: A formatted sales workbook with formulas, fills and number formats." loading="lazy"><figcaption>Spreadsheets</figcaption></figure>
-    <figure tabindex="0" style="--a:-16deg; z-index:1"><img src="images/chart.png" alt="Charts: A health dashboard with a line chart, a doughnut and a column chart." loading="lazy"><figcaption>Charts</figcaption></figure>
-    <figure tabindex="0" style="--a:-8deg; z-index:2"><img src="images/word.png" alt="Word tables: A Word document with headings and a styled table." loading="lazy"><figcaption>Word tables</figcaption></figure>
-    <figure tabindex="0" style="--a:0deg; z-index:3"><img src="images/csv.png" alt="Coloured CSV: A CSV in the text view with every column in its own colour." loading="lazy"><figcaption>Coloured CSV</figcaption></figure>
-    <figure tabindex="0" style="--a:8deg; z-index:4"><img src="images/sql.png" alt="SQL: A SQL query with syntax highlighting." loading="lazy"><figcaption>SQL</figcaption></figure>
-    <figure tabindex="0" style="--a:16deg; z-index:5"><img src="images/pdf.png" alt="PDF forms: A one page order form, ready to fill in and mark up." loading="lazy"><figcaption>PDF forms</figcaption></figure>
-    <figure tabindex="0" style="--a:24deg; z-index:6"><img src="images/md.png" alt="Markdown: A Markdown note with a table, a task list and a code block." loading="lazy"><figcaption>Markdown</figcaption></figure>
+    <figure data-dark="images/sheet-dark.png" tabindex="0" style="--a:-24deg; z-index:0"><img src="images/sheet.png" alt="Spreadsheets: A formatted sales workbook with formulas, fills and number formats." loading="lazy"><figcaption>Spreadsheets</figcaption></figure>
+    <figure data-dark="images/chart-dark.png" tabindex="0" style="--a:-16deg; z-index:1"><img src="images/chart.png" alt="Charts: A health dashboard with a line chart, a doughnut and a column chart." loading="lazy"><figcaption>Charts</figcaption></figure>
+    <figure data-dark="images/word-dark.png" tabindex="0" style="--a:-8deg; z-index:2"><img src="images/word.png" alt="Word tables: A Word document with headings and a styled table." loading="lazy"><figcaption>Word tables</figcaption></figure>
+    <figure data-dark="images/csv-dark.png" tabindex="0" style="--a:0deg; z-index:3"><img src="images/csv.png" alt="Coloured CSV: A CSV in the text view with every column in its own colour." loading="lazy"><figcaption>Coloured CSV</figcaption></figure>
+    <figure data-dark="images/sql-dark.png" tabindex="0" style="--a:8deg; z-index:4"><img src="images/sql.png" alt="SQL: A SQL query with syntax highlighting." loading="lazy"><figcaption>SQL</figcaption></figure>
+    <figure data-dark="images/pdf-dark.png" tabindex="0" style="--a:16deg; z-index:5"><img src="images/pdf.png" alt="PDF forms: A one page order form, ready to fill in and mark up." loading="lazy"><figcaption>PDF forms</figcaption></figure>
+    <figure data-dark="images/md-dark.png" tabindex="0" style="--a:24deg; z-index:6"><img src="images/md.png" alt="Markdown: A Markdown note with a table, a task list and a code block." loading="lazy"><figcaption>Markdown</figcaption></figure>
   </div>
   <p class="legend">Spreadsheets &middot; Charts &middot; Word tables &middot; Coloured CSV &middot; SQL &middot; PDF forms &middot; Markdown</p>
   <p class="legend"><button id="cycle" type="button">Pause screenshots</button></p>
@@ -81,7 +81,7 @@
   <p class="small"><a href="https://github.com/fremantletechnology/jackoffice-downloads/releases">All versions</a></p>
 </main>
 <script>
-  // The chart screenshot is in front to begin with, then the screenshots take turns every few seconds.
+  // The chart screenshot is in front to begin with, then the screenshots take turns every few seconds, each shown in day mode and then dark mode.
   // Hovering or focusing the fan holds it still, a click (or Enter / Space) picks one, and Escape or a click elsewhere goes back to the chart.
   // The Pause button stops the turns for good; people who ask their system for less motion get no automatic turns.
   (function () {
@@ -90,12 +90,19 @@
     var button = document.getElementById('cycle');
     var chart = cards[1], current = chart, timer = null, held = false, paused = false;
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var swap = null;
+    cards.forEach(function (c) { var img = c.querySelector('img'); c.setAttribute('data-light', img.getAttribute('src')); if (c.dataset.dark) { var p = new Image(); p.src = c.dataset.dark; } });
+    function theme(c, dark) { var img = c.querySelector('img'), want = dark ? c.dataset.dark : c.getAttribute('data-light'); if (img.getAttribute('src') !== want) img.setAttribute('src', want); }
     function show(front) {
       front = front || chart; current = front;
+      if (swap) { clearTimeout(swap); swap = null; }
+      cards.forEach(function (c) { if (c.dataset.dark) theme(c, false); });
+      // a card with a dark version switches to it part way through its turn at the front (every screenshot is shown in day and dark mode)
+      if (front.dataset.dark) swap = setTimeout(function () { theme(front, true); }, 2000);
       cards.forEach(function (c) { var on = c === front; c.classList.toggle('front', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     }
     function next() { if (!held) show(cards[(cards.indexOf(current) + 1) % cards.length]); }
-    function start() { stop(); if (!paused && !reduced) timer = setInterval(next, 3500); }
+    function start() { stop(); if (!paused && !reduced) timer = setInterval(next, 4500); }
     function stop() { if (timer) clearInterval(timer); timer = null; }
     function pick(c) { show(c.classList.contains('front') && c !== chart ? null : c); start(); }
     cards.forEach(function (c) {

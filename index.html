@@ -32,6 +32,7 @@
   .fan figure.front { transform: rotate(0deg) translateY(calc(var(--w) * -0.16)) scale(1.18); z-index: 50 !important; box-shadow: 0 14px 34px rgba(0,0,0,.4); }
   .fan figure.front figcaption { opacity: 1; }
   @media (prefers-reduced-motion: reduce) { .fan figure { transition: none; } }
+  #cycle { font: inherit; font-size: 14px; padding: 4px 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
   .legend { text-align: center; color: var(--muted); font-size: 14px; margin: 0 0 8px; }
 </style>
 </head>
@@ -61,6 +62,7 @@
     <figure tabindex="0" style="--a:24deg; z-index:6"><img src="images/md.png" alt="Markdown: A Markdown note with a table, a task list and a code block." loading="lazy"><figcaption>Markdown</figcaption></figure>
   </div>
   <p class="legend">Spreadsheets &middot; Charts &middot; Word tables &middot; Coloured CSV &middot; SQL &middot; PDF forms &middot; Markdown</p>
+  <p class="legend"><button id="cycle" type="button">Pause screenshots</button></p>
   <h2>What it opens</h2>
   <ul class="types">
 <li><strong>Spreadsheets</strong> <span class="exts">.xlsx</span><br>Excel workbooks: formulas, formatting, tables, sorting, comments and charts. Pictures are kept but cannot be edited; pivot tables and macros are dropped when you save.</li>
@@ -79,19 +81,47 @@
   <p class="small"><a href="https://github.com/fremantletechnology/jackoffice-downloads/releases">All versions</a></p>
 </main>
 <script>
-  // The chart screenshot is in front to begin with. Click (or Enter / Space) brings another to the front; click it again, press Escape, or click elsewhere to go back to the chart.
+  // The chart screenshot is in front to begin with, then the screenshots take turns every few seconds.
+  // Hovering or focusing the fan holds it still, a click (or Enter / Space) picks one, and Escape or a click elsewhere goes back to the chart.
+  // The Pause button stops the turns for good; people who ask their system for less motion get no automatic turns.
   (function () {
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.fan figure'));
-    var chart = cards[1];
-    function show(front) { front = front || chart; cards.forEach(function (c) { var on = c === front; c.classList.toggle('front', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+    var fan = document.querySelector('.fan');
+    var cards = Array.prototype.slice.call(fan.querySelectorAll('figure'));
+    var button = document.getElementById('cycle');
+    var chart = cards[1], current = chart, timer = null, held = false, paused = false;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(front) {
+      front = front || chart; current = front;
+      cards.forEach(function (c) { var on = c === front; c.classList.toggle('front', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    }
+    function next() { if (!held) show(cards[(cards.indexOf(current) + 1) % cards.length]); }
+    function start() { stop(); if (!paused && !reduced) timer = setInterval(next, 3500); }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    function pick(c) { show(c.classList.contains('front') && c !== chart ? null : c); start(); }
     cards.forEach(function (c) {
       c.setAttribute('role', 'button'); c.setAttribute('aria-pressed', 'false');
-      c.addEventListener('click', function (e) { e.stopPropagation(); show(c.classList.contains('front') ? null : c); });
-      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(c.classList.contains('front') ? null : c); } });
+      c.addEventListener('click', function (e) { e.stopPropagation(); pick(c); });
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(c); } });
     });
-    show(chart);
-    document.addEventListener('click', function () { show(null); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') show(null); });
+    fan.addEventListener('mouseenter', function () { held = true; });
+    fan.addEventListener('mouseleave', function () { held = false; });
+    fan.addEventListener('focusin', function () { held = true; });
+    fan.addEventListener('focusout', function () { held = false; });
+    document.addEventListener('click', function () { show(null); start(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { show(null); start(); } });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    if (button) {
+      if (reduced) { paused = true; }
+      button.textContent = paused ? 'Play screenshots' : 'Pause screenshots';
+      button.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      button.addEventListener('click', function (e) {
+        e.stopPropagation(); paused = !paused;
+        button.textContent = paused ? 'Play screenshots' : 'Pause screenshots';
+        button.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        if (paused) stop(); else start();
+      });
+    }
+    show(chart); start();
   })();
   // show the newest version number; the buttons already point at the newest files
   fetch('https://api.github.com/repos/fremantletechnology/jackoffice-downloads/releases/latest').then(r => r.ok ? r.json() : null).then(j => {

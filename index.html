@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JackOffice downloads</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --text: #222; --muted: #595959; --line: #c8c8c8; --accent: #217346; --accent-text: #fff; --card: #f6f6f6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1e1e1e; --text: #f0f0f0; --muted: #bdbdbd; --line: #4a4a4a; --accent: #2e9d5f; --accent-text: #0b1d13; --card: #2a2a2a; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 36px 0 10px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  .downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  a.btn { display: block; padding: 14px 16px; border-radius: 6px; background: var(--accent); color: var(--accent-text); text-decoration: none; font-weight: 600; }
+  a.btn small { display: block; font-weight: 400; opacity: .9; }
+  a.btn:hover { filter: brightness(1.08); }
+  a:focus-visible { outline: 3px solid #ffb300; outline-offset: 2px; }
+  .note { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px; margin: 16px 0 0; }
+  ul.types { list-style: none; margin: 0; padding: 0; }
+  ul.types li { padding: 8px 0; border-top: 1px solid var(--line); }
+  .exts { color: var(--muted); font-size: 14px; }
+  .small { color: var(--muted); font-size: 14px; }
+  .fan { position: relative; height: calc(var(--w) * 0.8); margin: calc(var(--w) * 0.26) auto calc(var(--w) * 0.28); --w: min(460px, 64vw); }
+  .fan figure { position: absolute; left: 50%; bottom: 0; width: var(--w); margin: 0 0 0 calc(var(--w) / -2); transform-origin: 50% 165%; transform: rotate(var(--a)); transition: transform .25s ease; border-radius: 10px; background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.28); outline-offset: 3px; }
+  .fan figure:hover, .fan figure:focus-visible, .fan figure:focus-within { transform: rotate(var(--a)) translateY(calc(var(--w) * -0.1)); z-index: 20 !important; }
+  .fan img { display: block; width: 100%; height: auto; border-radius: 10px; border: 3px solid #fff; box-sizing: border-box; }
+  .fan figcaption { position: absolute; left: 8px; bottom: 8px; padding: 2px 10px; border-radius: 12px; background: rgba(0,0,0,.72); color: #fff; font-size: 13px; opacity: 0; transition: opacity .2s; }
+  .fan figure:hover figcaption, .fan figure:focus-visible figcaption { opacity: 1; }
+  .fan figure { cursor: pointer; }
+  .fan figure.front { transform: rotate(0deg) translateY(calc(var(--w) * -0.16)) scale(1.18); z-index: 50 !important; box-shadow: 0 14px 34px rgba(0,0,0,.4); }
+  .fan figure.front figcaption { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .fan figure { transition: none; } }
+  .legend { text-align: center; color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>JackOffice</h1>
+  <p class="lead">Spreadsheets, documents, PDFs and text files in one desktop app. <span id="ver">Version 0.2.57</span></p>
+
+  <h2>Download</h2>
+  <div class="downloads">
+    <a class="btn" href="https://github.com/fremantletechnology/jackoffice-downloads/releases/latest/download/JackOffice-Setup.exe">Windows<small>Installer (.exe)</small></a>
+    <a class="btn" href="https://github.com/fremantletechnology/jackoffice-downloads/releases/latest/download/JackOffice-Mac-AppleSilicon.dmg">Mac, Apple silicon<small>M1 and later (.dmg)</small></a>
+    <a class="btn" href="https://github.com/fremantletechnology/jackoffice-downloads/releases/latest/download/JackOffice-Mac-Intel.dmg">Mac, Intel<small>Older Macs (.dmg)</small></a>
+  </div>
+  <div class="note">
+    <p style="margin:0 0 8px"><strong>Windows:</strong> run the installer. If Windows asks whether to trust it, choose More info, then Run anyway.</p>
+    <p style="margin:0"><strong>Mac:</strong> the app is not signed. Open the .dmg and drag JackOffice to Applications. If macOS blocks it, open System Settings, then Privacy &amp; Security, and choose Open Anyway. Not sure which Mac you have? Apple menu, About This Mac: "Chip" means Apple silicon, "Processor" means Intel.</p>
+  </div>
+
+  <div class="fan" role="group" aria-label="Screenshots of JackOffice">
+    <figure tabindex="0" style="--a:-24deg; z-index:0"><img src="images/sheet.png" alt="Spreadsheets: A formatted sales workbook with formulas, fills and number formats." loading="lazy"><figcaption>Spreadsheets</figcaption></figure>
+    <figure tabindex="0" style="--a:-16deg; z-index:1"><img src="images/chart.png" alt="Charts: A health dashboard with a line chart, a doughnut and a column chart." loading="lazy"><figcaption>Charts</figcaption></figure>
+    <figure tabindex="0" style="--a:-8deg; z-index:2"><img src="images/word.png" alt="Word tables: A Word document with headings and a styled table." loading="lazy"><figcaption>Word tables</figcaption></figure>
+    <figure tabindex="0" style="--a:0deg; z-index:3"><img src="images/csv.png" alt="Coloured CSV: A CSV in the text view with every column in its own colour." loading="lazy"><figcaption>Coloured CSV</figcaption></figure>
+    <figure tabindex="0" style="--a:8deg; z-index:4"><img src="images/sql.png" alt="SQL: A SQL query with syntax highlighting." loading="lazy"><figcaption>SQL</figcaption></figure>
+    <figure tabindex="0" style="--a:16deg; z-index:5"><img src="images/pdf.png" alt="PDF forms: A one page order form, ready to fill in and mark up." loading="lazy"><figcaption>PDF forms</figcaption></figure>
+    <figure tabindex="0" style="--a:24deg; z-index:6"><img src="images/md.png" alt="Markdown: A Markdown note with a table, a task list and a code block." loading="lazy"><figcaption>Markdown</figcaption></figure>
+  </div>
+  <p class="legend">Spreadsheets &middot; Charts &middot; Word tables &middot; Coloured CSV &middot; SQL &middot; PDF forms &middot; Markdown</p>
+  <h2>What it opens</h2>
+  <ul class="types">
+<li><strong>Spreadsheets</strong> <span class="exts">.xlsx</span><br>Excel workbooks: formulas, formatting, tables, sorting, comments and charts. Pictures are kept but cannot be edited; pivot tables and macros are dropped when you save.</li>
+<li><strong>CSV and delimited text</strong> <span class="exts">.csv .tsv</span><br>CSV and tab-separated files, as a grid or a plain text view. The encoding, delimiter and line endings are kept; there is no formatting.</li>
+<li><strong>Word documents</strong> <span class="exts">.docx</span><br>Word documents, laid out as Word does, with Navigation search (Ctrl+F) and Find and Replace (Ctrl+H).</li>
+<li><strong>PDF documents</strong> <span class="exts">.pdf</span><br>PDF files: fill in forms, mark up, add fillable fields and correct text.</li>
+<li><strong>Markdown documents</strong> <span class="exts">.md .markdown .mdown</span><br>Markdown files, as a rendered editor or a source view.</li>
+<li><strong>SQL files</strong> <span class="exts">.sql</span><br>SQL scripts, in a source editor with highlighting for the chosen dialect (kept in a comment on the first line), find and replace, and a statement count. Nothing is run: JackOffice does not connect to a database.</li>
+<li><strong>Source code files</strong> <span class="exts">.js .mjs .cjs .jsx .ts .mts .cts .tsx .py .pyw .cs .java .c .h .cpp .cc .cxx .hpp .hh .hxx .go .rs .php .rb .kt .kts .swift .lua .sh .bash .zsh .ps1 .psm1 .psd1 .html .htm .css</span><br>Source code in 17 languages (JavaScript, TypeScript, Python, C#, Java, C / C++, Go, Rust, PHP, Ruby, Kotlin, Swift, Lua, Shell, PowerShell, HTML, CSS), in an editor with highlighting chosen by the file extension, find and replace, go to line and an outline of the functions and types. Nothing is run or formatted.</li>
+<li><strong>JSON files</strong> <span class="exts">.json .jsonc .jsonl .ndjson</span><br>JSON (.json), JSON with comments (.jsonc) and JSON Lines (.jsonl, .ndjson) files, as a Tree, Grid or Source view.</li>
+<li><strong>YAML files</strong> <span class="exts">.yaml .yml</span><br>YAML files, as a Tree, Grid or Source view.</li>
+<li><strong>XML files</strong> <span class="exts">.xml .xsd .xsl .xslt</span><br>XML files, XML schemas and XSLT stylesheets, as a Tree, Grid or Source view.</li>
+<li><strong>Text files</strong> <span class="exts">.txt .text .log</span><br>Plain text and log files, as a plain text view or a grid.</li>
+  </ul>
+  <p class="small">Not opened: older .xls and .doc files, macro-enabled files such as .xlsm, and Google's .gsheet and .gdoc links (export them as .xlsx or .docx first).</p>
+  <p class="small"><a href="https://github.com/fremantletechnology/jackoffice-downloads/releases">All versions</a></p>
+</main>
+<script>
+  // The chart screenshot is in front to begin with. Click (or Enter / Space) brings another to the front; click it again, press Escape, or click elsewhere to go back to the chart.
+  (function () {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.fan figure'));
+    var chart = cards[1];
+    function show(front) { front = front || chart; cards.forEach(function (c) { var on = c === front; c.classList.toggle('front', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }
+    cards.forEach(function (c) {
+      c.setAttribute('role', 'button'); c.setAttribute('aria-pressed', 'false');
+      c.addEventListener('click', function (e) { e.stopPropagation(); show(c.classList.contains('front') ? null : c); });
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(c.classList.contains('front') ? null : c); } });
+    });
+    show(chart);
+    document.addEventListener('click', function () { show(null); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') show(null); });
+  })();
+  // show the newest version number; the buttons already point at the newest files
+  fetch('https://api.github.com/repos/fremantletechnology/jackoffice-downloads/releases/latest').then(r => r.ok ? r.json() : null).then(j => {
+    if (j && j.tag_name) document.getElementById('ver').textContent = 'Version ' + j.tag_name.replace(/^v/, '') + ' (' + new Date(j.published_at).toLocaleDateString('en-AU', { day: 'numeric', month: 'long', year: 'numeric' }) + ')';
+  }).catch(() => {});
+</script>
+</body>
+</html>

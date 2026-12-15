@@ -1,3 +1,3 @@
-# JackOffice downloads
+# JO downloads
 
-Installers for the JackOffice desktop app: see the download page at https://fremantletechnology.github.io/jackoffice-downloads/ or the Releases.
+Installers for the JO desktop app: see the download page at https://fremantletechnology.github.io/jackoffice-downloads/ or the Releases.

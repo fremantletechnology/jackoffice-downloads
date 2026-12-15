@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JackOffice downloads</title>
+<title>JO downloads</title>
 <style>
   :root { color-scheme: light dark; --bg: #fff; --text: #222; --muted: #595959; --line: #c8c8c8; --accent: #217346; --accent-text: #fff; --card: #f6f6f6; }
   @media (prefers-color-scheme: dark) { :root { --bg: #1e1e1e; --text: #f0f0f0; --muted: #bdbdbd; --line: #4a4a4a; --accent: #2e9d5f; --accent-text: #0b1d13; --card: #2a2a2a; } }
@@ -38,21 +38,23 @@
 </head>
 <body>
 <main>
-  <h1>JackOffice</h1>
-  <p class="lead">Spreadsheets, documents, PDFs and text files in one desktop app. <span id="ver">Version 0.2.59</span></p>
+  <h1>JO</h1>
+  <p class="lead">Spreadsheets, documents, PDFs and text files in one desktop app. <span id="ver">Version 0.2.63</span></p>
 
   <h2>Download</h2>
   <div class="downloads">
-    <a class="btn" href="https://github.com/fremantletechnology/jackoffice-downloads/releases/latest/download/JackOffice-Setup.exe">Windows<small>Installer (.exe)</small></a>
-    <a class="btn" href="https://github.com/fremantletechnology/jackoffice-downloads/releases/latest/download/JackOffice-Mac-AppleSilicon.dmg">Mac, Apple silicon<small>M1 and later (.dmg)</small></a>
-    <a class="btn" href="https://github.com/fremantletechnology/jackoffice-downloads/releases/latest/download/JackOffice-Mac-Intel.dmg">Mac, Intel<small>Older Macs (.dmg)</small></a>
+    <a class="btn" href="https://github.com/fremantletechnology/jackoffice-downloads/releases/latest/download/JO-Setup.exe">Windows<small>Installer (.exe)</small></a>
+    <a class="btn" href="https://github.com/fremantletechnology/jackoffice-downloads/releases/latest/download/JO-Portable.exe">Windows, no install<small>Single file (.exe)</small></a>
+    <a class="btn" href="https://github.com/fremantletechnology/jackoffice-downloads/releases/latest/download/JO-Mac-AppleSilicon.dmg">Mac, Apple silicon<small>M1 and later (.dmg)</small></a>
+    <a class="btn" href="https://github.com/fremantletechnology/jackoffice-downloads/releases/latest/download/JO-Mac-Intel.dmg">Mac, Intel<small>Older Macs (.dmg)</small></a>
   </div>
   <div class="note">
-    <p style="margin:0 0 8px"><strong>Windows:</strong> run the installer. If Windows asks whether to trust it, choose More info, then Run anyway.</p>
-    <p style="margin:0"><strong>Mac:</strong> the app is not signed. Open the .dmg and drag JackOffice to Applications. If macOS blocks it, open System Settings, then Privacy &amp; Security, and choose Open Anyway. Not sure which Mac you have? Apple menu, About This Mac: "Chip" means Apple silicon, "Processor" means Intel.</p>
+    <p style="margin:0 0 8px"><strong>Windows:</strong> run the installer, or use the single file if you cannot install programs. Neither is signed, so if Windows asks whether to trust it, choose More info, then Run anyway.</p>
+    <p style="margin:0 0 8px">The single file runs from any folder with no install, but it does not add JO to Windows' Open with list. Drag a file onto it, or use File, then Open, inside JO.</p>
+    <p style="margin:0"><strong>Mac:</strong> the app is not signed. Open the .dmg and drag JO to Applications. If macOS blocks it, open System Settings, then Privacy &amp; Security, and choose Open Anyway. Not sure which Mac you have? Apple menu, About This Mac: "Chip" means Apple silicon, "Processor" means Intel.</p>
   </div>
 
-  <div class="fan" role="group" aria-label="Screenshots of JackOffice">
+  <div class="fan" role="group" aria-label="Screenshots of JO">
     <figure data-dark="images/sheet-dark.png" tabindex="0" style="--a:-24deg; z-index:0"><img src="images/sheet.png" alt="Spreadsheets: A formatted sales workbook with formulas, fills and number formats." loading="lazy"><figcaption>Spreadsheets</figcaption></figure>
     <figure data-dark="images/chart-dark.png" tabindex="0" style="--a:-16deg; z-index:1"><img src="images/chart.png" alt="Charts: A health dashboard with a line chart, a doughnut and a column chart." loading="lazy"><figcaption>Charts</figcaption></figure>
     <figure data-dark="images/word-dark.png" tabindex="0" style="--a:-8deg; z-index:2"><img src="images/word.png" alt="Word tables: A Word document with headings and a styled table." loading="lazy"><figcaption>Word tables</figcaption></figure>
@@ -70,7 +72,7 @@
 <li><strong>Word documents</strong> <span class="exts">.docx</span><br>Word documents, laid out as Word does, with Navigation search (Ctrl+F), Find and Replace (Ctrl+H), and printing or saving as PDF (Ctrl+P).</li>
 <li><strong>PDF documents</strong> <span class="exts">.pdf</span><br>PDF files: fill in forms, mark up, add fillable fields and correct text.</li>
 <li><strong>Markdown documents</strong> <span class="exts">.md .markdown .mdown</span><br>Markdown files, as a rendered editor or a source view.</li>
-<li><strong>SQL files</strong> <span class="exts">.sql</span><br>SQL scripts, in a source editor with highlighting for the chosen dialect (kept in a comment on the first line), find and replace, and a statement count. Nothing is run: JackOffice does not connect to a database.</li>
+<li><strong>SQL files</strong> <span class="exts">.sql</span><br>SQL scripts, in a source editor with highlighting for the chosen dialect (kept in a comment on the first line), find and replace, and a statement count. Nothing is run: JO does not connect to a database.</li>
 <li><strong>Source code files</strong> <span class="exts">.js .mjs .cjs .jsx .ts .mts .cts .tsx .py .pyw .cs .java .c .h .cpp .cc .cxx .hpp .hh .hxx .go .rs .php .rb .kt .kts .swift .lua .sh .bash .zsh .ps1 .psm1 .psd1 .html .htm .css</span><br>Source code in 17 languages (JavaScript, TypeScript, Python, C#, Java, C / C++, Go, Rust, PHP, Ruby, Kotlin, Swift, Lua, Shell, PowerShell, HTML, CSS), in an editor with highlighting chosen by the file extension, find and replace, go to line and an outline of the functions and types. Nothing is run or formatted.</li>
 <li><strong>JSON files</strong> <span class="exts">.json .jsonc .jsonl .ndjson</span><br>JSON (.json), JSON with comments (.jsonc) and JSON Lines (.jsonl, .ndjson) files, as a Tree, Grid or Source view.</li>
 <li><strong>YAML files</strong> <span class="exts">.yaml .yml</span><br>YAML files, as a Tree, Grid or Source view.</li>

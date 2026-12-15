@@ -1,3 +1,3 @@
-# JO downloads
+# Jackso downloads (old address)
 
-Installers for the JO desktop app: see the download page at https://fremantletechnology.github.io/jackoffice-downloads/ or the Releases.
+The downloads moved to https://fremantletechnology.github.io/jackso/ (repository fremantletechnology/jackso). The releases here are earlier versions, kept so existing links keep working.
